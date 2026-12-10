@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TerraBreeze — IITS Group 7 | USTP Robotics Expo</title>
+  <meta
+    name="description"
+    content="TerraBreeze by IITS Group 7: An eco-friendly terracotta clay and Venturi-effect classroom cooling prototype for USTP Cagayan de Oro."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Decorative vertical mural band inspired by the Mindanao terracotta & teal artwork -->
+  <div class="mural-ribbon" aria-hidden="true">
+    <span class="band band-crimson"></span>
+    <span class="band band-ochre"></span>
+    <span class="band band-teal"></span>
+    <span class="band band-sienna"></span>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-link">
+        <img src="./assets/logo.png" alt="TerraBreeze Logo" class="nav-logo" />
+        <div class="brand-text">
+          <span class="brand-name">TerraBreeze</span>
+          <span class="brand-sub">IITS Group 7 • USTP Expo</span>
+        </div>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <a href="#background">Problem</a>
+        <a href="#prototype">Prototype</a>
+        <a href="#wiring">Components &amp; Wiring</a>
+        <a href="#team">Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <!-- Vertical mural backdrop strips + geometric sun mandala SVG -->
+      <div class="hero-mural-bg" aria-hidden="true">
+        <div class="hero-band hero-band-1"></div>
+        <div class="hero-band hero-band-2"></div>
+        <div class="hero-band hero-band-3"></div>
+        <div class="hero-band hero-band-4"></div>
+        <!-- Sunburst Mandala SVG inspired by the golden tribal motif -->
+        <svg class="hero-mandala" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="200" cy="200" r="188" stroke="currentColor" stroke-width="2" stroke-dasharray="10 6" />
+          <circle cx="200" cy="200" r="154" stroke="currentColor" stroke-width="3" />
+          <circle cx="200" cy="200" r="118" stroke="currentColor" stroke-width="2" stroke-dasharray="4 6" />
+          <circle cx="200" cy="200" r="78" stroke="currentColor" stroke-width="3" />
+          <circle cx="200" cy="200" r="42" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2" />
+          <g stroke="currentColor" stroke-width="2">
+            <polygon points="200,14 214,44 186,44" fill="currentColor" fill-opacity="0.22" />
+            <polygon points="200,386 214,356 186,356" fill="currentColor" fill-opacity="0.22" />
+            <polygon points="14,200 44,186 44,214" fill="currentColor" fill-opacity="0.22" />
+            <polygon points="386,200 356,186 356,214" fill="currentColor" fill-opacity="0.22" />
+            <polygon points="68,68 96,82 82,96" fill="currentColor" fill-opacity="0.22" />
+            <polygon points="332,332 304,318 318,304" fill="currentColor" fill-opacity="0.22" />
+            <polygon points="332,68 318,96 304,82" fill="currentColor" fill-opacity="0.22" />
+            <polygon points="68,332 82,304 96,318" fill="currentColor" fill-opacity="0.22" />
+          </g>
+          <!-- Spiral motif -->
+          <path
+            d="M200 176 C214 176 224 186 224 200 C224 218 208 230 192 228 C172 226 162 206 166 188 C170 166 194 154 216 158"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            USTP Cagayan de Oro • Robotics Expo • IITS Group 7
+          </div>
+          <h1 id="heroTitle">
+            Natural <span class="text-ochre">Venturi</span> &amp;
+            <span class="text-teal-glow">Terracotta</span> Classroom Cooling
+          </h1>
+          <p class="hero-lead">
+            An affordable, energy-efficient, and eco-friendly cooling system built with
+            unglazed terracotta tubes, Venturi intake fins, and ESP32 sensor automation—crafted
+            for hot, poorly ventilated classrooms across Mindanao.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#wiring" class="btn btn-primary">Explore Interactive Wiring</a>
+            <a href="#prototype" class="btn btn-secondary">Inspect Prototype Diagram</a>
+          </div>
+
+          <dl class="hero-metrics">
+            <div class="metric-card">
+              <dt>University Rank</dt>
+              <dd>#44 Nationally (USTP)</dd>
+            </div>
+            <div class="metric-card">
+              <dt>Frame Footprint</dt>
+              <dd>132 cm × 90 cm</dd>
+            </div>
+            <div class="metric-card">
+              <dt>Cooling Principle</dt>
+              <dd>Venturi + Evaporative Clay</dd>
+            </div>
+            <div class="metric-card">
+              <dt>Smart Control</dt>
+              <dd>ESP32 + DHT11 + Relay</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="logo-showcase">
+            <div class="tribal-corner corner-tl" aria-hidden="true"></div>
+            <div class="tribal-corner corner-br" aria-hidden="true"></div>
+            <div class="logo-frame">
+              <img
+                src="./assets/logo.png"
+                alt="TerraBreeze mascot and branding logo"
+                class="hero-logo-img"
+              />
+            </div>
+            <div class="showcase-caption">
+              <div>
+                <span class="caption-tag">Project Showcase</span>
+                <strong>TerraBreeze Prototype</strong>
+              </div>
+              <span class="breeze-pill">Cool Air • Low Power</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Geometric chevron divider -->
+    <div class="chevron-divider" aria-hidden="true"></div>
+
+    <!-- SECTION 1: BACKGROUND OF THE PROBLEM -->
+    <section class="section section-parchment" id="background" aria-labelledby="bgTitle">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">01 • Background &amp; Context</span>
+          <h2 id="bgTitle">Why USTP Classrooms Need Accessible Cooling</h2>
+          <p class="section-intro">
+            USTP is a top-rated university in Cagayan de Oro (<strong>#44 nationally</strong>),
+            recognized for accessible, high-quality education. However, rising temperatures across
+            Mindanao combined with a shortage of classroom electric fans severely impact learning
+            environments.
+          </p>
+        </div>
+
+        <!-- Problem Statement Callout -->
+        <article class="problem-banner" aria-label="Problem Statement">
+          <div class="problem-banner-stripe" aria-hidden="true"></div>
+          <div class="problem-banner-content">
+            <span class="problem-label">Core Problem Statement</span>
+            <blockquote>
+              “How can we help USTP students and teachers in hot, poorly ventilated classrooms stay
+              comfortable and focused on learning without relying on expensive air conditioning?”
+            </blockquote>
+            <p class="problem-note">
+              Excessive classroom heat impairs focus and negatively affects the well-being of both
+              students and faculty.
+            </p>
+          </div>
+        </article>
+
+        <!-- S-C-O-P-E-S Framework Cards -->
+        <div class="framework-grid">
+          <article class="framework-card accent-crimson">
+            <div class="card-head">
+              <span class="card-badge">S</span>
+              <h3>Situation</h3>
+            </div>
+            <p>
+              Hot and poorly ventilated USTP classrooms affect students’ concentration and teachers’
+              performance.
+            </p>
+          </article>
+
+          <article class="framework-card accent-ochre">
+            <div class="card-head">
+              <span class="card-badge">C</span>
+              <h3>Constraints</h3>
+            </div>
+            <p>
+              Limited budget, energy consumption, material availability, and environmental impact.
+            </p>
+          </article>
+
+          <article class="framework-card accent-teal">
+            <div class="card-head">
+              <span class="card-badge">O</span>
+              <h3>Objectives</h3>
+            </div>
+            <p>
+              Develop an eco-friendly cooling prototype using terracotta clay and the Venturi effect.
+            </p>
+          </article>
+
+          <article class="framework-card accent-sienna">
+            <div class="card-head">
+              <span class="card-badge">P</span>
+              <h3>People</h3>
+            </div>
+            <p>
+              USTP students and teachers experiencing daily thermal discomfort during lectures and
+              laboratory sessions.
+            </p>
+          </article>
+
+          <article class="framework-card accent-ochre">
+            <div class="card-head">
+              <span class="card-badge">E</span>
+              <h3>Estimates</h3>
+            </div>
+            <p>
+              Evaluate temperature reduction, airflow, humidity, cost, and user comfort across
+              classroom conditions.
+            </p>
+          </article>
+
+          <article class="framework-card accent-teal">
+            <div class="card-head">
+              <span class="card-badge">S</span>
+              <h3>Scope</h3>
+            </div>
+            <p>
+              Multiple cooling alternatives can be explored—electric fans, improved ventilation, and
+              air conditioning—but our terracotta clay Venturi system aims to offer a more
+              affordable, energy-efficient, and eco-friendly option for USTP classrooms.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PROTOTYPE DIAGRAM & VENTURI PRINCIPLE -->
+    <section class="section section-earth" id="prototype" aria-labelledby="protoTitle">
+      <div class="container">
+        <div class="section-header light">
+          <span class="section-kicker">02 • Engineering Concept</span>
+          <h2 id="protoTitle">Prototype Diagram &amp; Venturi Airflow Design</h2>
+          <p class="section-intro">
+            Inside a <strong>132 cm × 90 cm aluminum frame</strong>, vertical rows of wet, unglazed
+            hollow terracotta tubes pair with cylindrical and oval air intake fins to accelerate
+            warm air and deliver cooled airflow across the room.
+          </p>
+        </div>
+
+        <div class="prototype-layout">
+          <!-- Prototype Diagram Card -->
+          <div class="prototype-diagram-card">
+            <div class="diagram-toolbar">
+              <span class="diagram-title">IITS Group 7 Concept Diagram</span>
+              <button type="button" class="zoom-btn" id="openLightboxBtn">
+                Expand Full Diagram
+              </button>
+            </div>
+            <button
+              type="button"
+              class="diagram-image-wrap"
+              id="diagramImageBtn"
+              aria-label="Open enlarged prototype concept diagram"
+            >
+              <img
+                src="./assets/prototype.png"
+                alt="TerraBreeze prototype concept diagram showing 132 cm by 90 cm aluminum frame, small controller, cylindrical and oval air intake design, and Venturi effect diagram"
+              />
+            </button>
+            <div class="diagram-legend">
+              <span><strong>Height:</strong> 132 cm</span>
+              <span><strong>Width:</strong> 90 cm</span>
+              <span><strong>Frame:</strong> Aluminum</span>
+              <span><strong>Core:</strong> Wet Unglazed Terracotta</span>
+            </div>
+          </div>
+
+          <!-- Interactive Venturi Principle Explainer -->
+          <div class="venturi-panel">
+            <h3>How the Venturi &amp; Terracotta Effect Works</h3>
+            <ol class="venturi-steps">
+              <li>
+                <span class="step-num">1</span>
+                <div>
+                  <strong>Warm Room Intake (Higher Pressure)</strong>
+                  <p>
+                    Slow-moving, warm classroom air enters the cylindrical and oval intake fins at
+                    higher static pressure.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div>
+                  <strong>Channel Constriction (Venturi Acceleration)</strong>
+                  <p>
+                    As the channel narrows between the fins and each terracotta tube, airflow speed
+                    increases while pressure drops—drawing air smoothly across the clay surface.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div>
+                  <strong>Evaporative Heat Exchange &amp; Dispersion</strong>
+                  <p>
+                    Moisture seeping through the porous, unglazed terracotta absorbs latent heat
+                    from the accelerated air stream, spreading cooled air into the classroom.
+                  </p>
+                </div>
+              </li>
+            </ol>
+
+            <!-- Interactive Concept Airflow Visualizer -->
+            <div class="venturi-sim" aria-label="Interactive Venturi Airflow Concept Visualizer">
+              <div class="sim-header">
+                <strong>Interactive Airflow Concept Demo</strong>
+                <span class="sim-badge" id="simChannelState">Optimal Venturi Flow</span>
+              </div>
+              <label class="sim-slider-label" for="ambientTempRange">
+                Simulated Classroom Ambient Temp:
+                <output id="ambientTempOut" for="ambientTempRange">33°C</output>
+              </label>
+              <input
+                type="range"
+                id="ambientTempRange"
+                min="25"
+                max="38"
+                value="33"
+                step="1"
+              />
+              <div class="sim-readouts">
+                <div class="readout">
+                  <span>Controller State</span>
+                  <strong id="simControllerState">ACTIVE COOLING</strong>
+                </div>
+                <div class="readout">
+                  <span>Throat Velocity</span>
+                  <strong id="simVelocity">High (Venturi Boost)</strong>
+                </div>
+                <div class="readout">
+                  <span>Concept Effect</span>
+                  <strong id="simDropEstimate">Evaporative Cooling On</strong>
+                </div>
+              </div>
+              <p class="sim-disclaimer">
+                Concept demonstration reflecting automated ESP32 threshold behavior; actual cooling
+                drop is evaluated during physical classroom testing.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="chevron-divider reverse" aria-hidden="true"></div>
+
+    <!-- SECTION 3: INTERACTIVE COMPONENT & WIRING BREAKDOWN -->
+    <section class="section section-parchment" id="wiring" aria-labelledby="wiringTitle">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">03 • Interactive System Architecture</span>
+          <h2 id="wiringTitle">Clickable Component &amp; Wiring Breakdown</h2>
+          <p class="section-intro">
+            Click any component on the schematic or selector below to trace its electrical wiring,
+            pin connections, and mechanical role in TerraBreeze.
+          </p>
+        </div>
+
+        <!-- Controls bar -->
+        <div class="wiring-controls">
+          <div class="filter-pills" role="tablist" aria-label="Filter components by subsystem">
+            <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">
+              All Systems (6)
+            </button>
+            <button type="button" class="filter-pill" data-filter="mechanical" role="tab" aria-selected="false">
+              Venturi &amp; Terracotta (2)
+            </button>
+            <button type="button" class="filter-pill" data-filter="electronics" role="tab" aria-selected="false">
+              Electronics &amp; Power (4)
+            </button>
+          </div>
+
+          <button type="button" class="relay-sim-toggle is-active" id="relayToggleBtn" aria-pressed="true">
+            <span class="status-dot"></span>
+            Relay Load: <strong id="relayToggleText">ENERGIZED (Cooling Active)</strong>
+          </button>
+        </div>
+
+        <!-- Component Selector Pills -->
+        <div class="component-tabs" id="componentTabs" role="list">
+          <button type="button" class="comp-tab is-selected" data-comp="terracotta">
+            <span class="comp-tag">Mechanical</span>
+            <strong>Hollow Terracotta Tubes</strong>
+          </button>
+          <button type="button" class="comp-tab" data-comp="fins">
+            <span class="comp-tag">Aerodynamic</span>
+            <strong>Venturi Fins</strong>
+          </button>
+          <button type="button" class="comp-tab" data-comp="esp32">
+            <span class="comp-tag">Controller</span>
+            <strong>ESP32</strong>
+          </button>
+          <button type="button" class="comp-tab" data-comp="dht11">
+            <span class="comp-tag">Sensor</span>
+            <strong>DHT11 Sensor</strong>
+          </button>
+          <button type="button" class="comp-tab" data-comp="relay">
+            <span class="comp-tag">Switching</span>
+            <strong>Relay Module</strong>
+          </button>
+          <button type="button" class="comp-tab" data-comp="psu">
+            <span class="comp-tag">Power</span>
+            <strong>Power Supply</strong>
+          </button>
+        </div>
+
+        <!-- Main Interactive Schematic + Inspector Grid -->
+        <div class="wiring-workspace">
+          <!-- Interactive SVG Schematic -->
+          <div class="schematic-card">
+            <div class="schematic-header">
+              <span>Interactive Wiring &amp; Airflow Schematic</span>
+              <div class="wire-legend">
+                <span><i class="swatch swatch-pwr"></i> Power (5V/12V)</span>
+                <span><i class="swatch swatch-gnd"></i> Ground (GND)</span>
+                <span><i class="swatch swatch-sig"></i> GPIO Signal</span>
+                <span><i class="swatch swatch-air"></i> Venturi Airflow</span>
+              </div>
+            </div>
+
+            <svg
+              id="wiringSchematic"
+              class="schematic-svg"
+              viewBox="0 0 820 500"
+              role="img"
+              aria-label="Interactive wiring and airflow schematic for TerraBreeze"
+            >
+              <defs>
+                <pattern id="gridPattern" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E5D6BF" stroke-width="0.8" />
+                </pattern>
+                <marker id="arrowAir" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E868C" />
+                </marker>
+                <marker id="arrowWarm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9531E" />
+                </marker>
+              </defs>
+
+              <!-- Blueprint grid background -->
+              <rect x="0" y="0" width="820" height="500" rx="14" fill="#FCF7EE" />
+              <rect x="0" y="0" width="820" height="500" rx="14" fill="url(#gridPattern)" />
+
+              <!-- Subsystem zone dividers -->
+              <rect x="20" y="20" width="465" height="460" rx="12" fill="#FFFDF9" stroke="#DECBB0" stroke-width="1.5" />
+              <text x="36" y="44" class="zone-label">CONTROL &amp; POWER ELECTRONICS (TOP CONTROLLER)</text>
+
+              <rect x="502" y="20" width="298" height="460" rx="12" fill="#FFF8EE" stroke="#DECBB0" stroke-width="1.5" />
+              <text x="518" y="44" class="zone-label">PASSIVE VENTURI COOLING CHAMBER</text>
+
+              <!-- ==================== WIRES & CONNECTIONS ==================== -->
+              <g class="wire-layer">
+                <!-- PSU 5V to ESP32 VIN -->
+                <path
+                  class="wire wire-pwr"
+                  data-connects="psu esp32"
+                  d="M 145 145 L 145 215 L 185 215"
+                />
+                <text x="152" y="190" class="pin-text pwr-text" data-connects="psu esp32">5V → VIN</text>
+
+                <!-- PSU GND bus to ESP32 GND -->
+                <path
+                  class="wire wire-gnd"
+                  data-connects="psu esp32"
+                  d="M 110 145 L 110 245 L 185 245"
+                />
+                <text x="64" y="236" class="pin-text gnd-text" data-connects="psu esp32">GND</text>
+
+                <!-- PSU 5V to Relay VCC -->
+                <path
+                  class="wire wire-pwr"
+                  data-connects="psu relay"
+                  d="M 210 112 L 385 112 L 385 205"
+                />
+                <text x="275" y="104" class="pin-text pwr-text" data-connects="psu relay">5V → VCC</text>
+
+                <!-- PSU +12V / Pump Feed to Relay COM -->
+                <path
+                  class="wire wire-pwr-load"
+                  data-connects="psu relay"
+                  d="M 210 132 L 355 132 L 355 205"
+                />
+                <text x="260" y="150" class="pin-text load-text" data-connects="psu relay">Load +V → COM</text>
+
+                <!-- ESP32 3.3V & GND to DHT11 -->
+                <path
+                  class="wire wire-pwr"
+                  data-connects="esp32 dht11"
+                  d="M 225 295 L 225 360"
+                />
+                <path
+                  class="wire wire-gnd"
+                  data-connects="esp32 dht11"
+                  d="M 200 295 L 200 360"
+                />
+                <!-- ESP32 GPIO4 to DHT11 DATA -->
+                <path
+                  class="wire wire-sig"
+                  data-connects="esp32 dht11"
+                  d="M 252 295 L 252 360"
+                />
+                <text x="260" y="335" class="pin-text sig-text" data-connects="esp32 dht11">GPIO4 ↔ DATA</text>
+
+                <!-- ESP32 GPIO26 to Relay IN -->
+                <path
+                  class="wire wire-sig"
+                  data-connects="esp32 relay"
+                  d="M 305 242 L 340 242"
+                />
+                <text x="307" y="233" class="pin-text sig-text" data-connects="esp32 relay">GPIO26</text>
+
+                <!-- ESP32 GND to Relay GND -->
+                <path
+                  class="wire wire-gnd"
+                  data-connects="esp32 relay"
+                  d="M 305 268 L 340 268"
+                />
+
+                <!-- Relay NO switched output to Terracotta Water Feed / Intake Assist -->
+                <path
+                  class="wire wire-load-out"
+                  id="relayToChamberWire"
+                  data-connects="relay terracotta"
+                  d="M 465 235 L 516 235 L 516 160 L 620 160"
+                />
+                <text x="524" y="152" class="pin-text load-text" data-connects="relay terracotta">NO → Water Pump</text>
+
+                <!-- Airflow Paths through Venturi Fins & Hollow Terracotta Tubes -->
+                <path
+                  class="wire wire-air-warm"
+                  data-connects="fins terracotta"
+                  d="M 580 432 C 580 385, 608 355, 609 288"
+                  marker-end="url(#arrowWarm)"
+                />
+                <path
+                  class="wire wire-air-warm"
+                  data-connects="fins terracotta"
+                  d="M 720 432 C 720 385, 692 355, 691 288"
+                  marker-end="url(#arrowWarm)"
+                />
+                <path
+                  class="wire wire-air-cool"
+                  data-connects="fins terracotta"
+                  d="M 609 252 C 606 185, 588 138, 578 96"
+                  marker-end="url(#arrowAir)"
+                />
+                <path
+                  class="wire wire-air-cool"
+                  data-connects="fins terracotta"
+                  d="M 691 252 C 694 185, 712 138, 722 96"
+                  marker-end="url(#arrowAir)"
+                />
+                <text x="650" y="78" text-anchor="middle" class="air-caption-cool" data-connects="fins terracotta">
+                  COOLED ACCELERATED AIR
+                </text>
+                <text x="650" y="456" text-anchor="middle" class="air-caption-warm" data-connects="fins terracotta">
+                  WARM CLASSROOM INTAKE
+                </text>
+              </g>
+
+              <!-- ==================== CLICKABLE COMPONENT NODES ==================== -->
+              <!-- 1. Power Supply -->
+              <g class="comp-node" data-comp="psu" tabindex="0" role="button" aria-label="Power Supply component">
+                <rect x="65" y="72" width="145" height="74" rx="10" class="node-box node-psu" />
+                <text x="137" y="102" text-anchor="middle" class="node-title">Power Supply</text>
+                <text x="137" y="122" text-anchor="middle" class="node-sub">5V Logic • 12V Load</text>
+              </g>
+
+              <!-- 2. ESP32 -->
+              <g class="comp-node" data-comp="esp32" tabindex="0" role="button" aria-label="ESP32 Microcontroller component">
+                <rect x="185" y="195" width="120" height="100" rx="10" class="node-box node-esp32" />
+                <text x="245" y="232" text-anchor="middle" class="node-title">ESP32</text>
+                <text x="245" y="252" text-anchor="middle" class="node-sub">Wi-Fi MCU</text>
+                <text x="245" y="272" text-anchor="middle" class="node-pins">VIN • GND • GPIO4/26</text>
+              </g>
+
+              <!-- 3. DHT11 Sensor -->
+              <g class="comp-node" data-comp="dht11" tabindex="0" role="button" aria-label="DHT11 Sensor component">
+                <rect x="175" y="360" width="140" height="84" rx="10" class="node-box node-dht11" />
+                <text x="245" y="394" text-anchor="middle" class="node-title">DHT11 Sensor</text>
+                <text x="245" y="414" text-anchor="middle" class="node-sub">Temp &amp; Humidity</text>
+                <text x="245" y="432" text-anchor="middle" class="node-pins">VCC • DATA • GND</text>
+              </g>
+
+              <!-- 4. Relay Module -->
+              <g class="comp-node" data-comp="relay" tabindex="0" role="button" aria-label="Relay Module component">
+                <rect x="340" y="205" width="125" height="90" rx="10" class="node-box node-relay" />
+                <text x="402" y="238" text-anchor="middle" class="node-title">Relay Module</text>
+                <text x="402" y="258" text-anchor="middle" class="node-sub">5V Opto-Isolated</text>
+                <text x="402" y="278" text-anchor="middle" class="node-pins">VCC • IN • COM/NO</text>
+              </g>
+
+              <!-- 5. Venturi Fins (Left + Right Oval Intake Fins) -->
+              <g class="comp-node" data-comp="fins" tabindex="0" role="button" aria-label="Venturi Fins component">
+                <ellipse cx="566" cy="270" rx="34" ry="86" class="node-box node-fins" />
+                <ellipse cx="734" cy="270" rx="34" ry="86" class="node-box node-fins" />
+                <text x="566" y="266" text-anchor="middle" class="node-title-sm">Venturi</text>
+                <text x="566" y="284" text-anchor="middle" class="node-title-sm">Fin</text>
+                <text x="734" y="266" text-anchor="middle" class="node-title-sm">Venturi</text>
+                <text x="734" y="284" text-anchor="middle" class="node-title-sm">Fin</text>
+              </g>
+
+              <!-- 6. Hollow Terracotta Tubes -->
+              <g class="comp-node is-selected" data-comp="terracotta" tabindex="0" role="button" aria-label="Hollow Terracotta Tubes component">
+                <rect x="618" y="148" width="64" height="236" rx="28" class="node-box node-terracotta" />
+                <ellipse cx="650" cy="166" rx="22" ry="8" fill="#5A1B0C" fill-opacity="0.55" />
+                <text x="650" y="262" text-anchor="middle" class="node-title-light">Terracotta</text>
+                <text x="650" y="282" text-anchor="middle" class="node-title-light">Tube</text>
+                <text x="650" y="302" text-anchor="middle" class="node-sub-light">(Wet Clay)</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Component Inspector Panel -->
+          <aside class="inspector-card" id="inspectorCard" aria-live="polite">
+            <div class="inspector-top">
+              <span class="inspector-badge" id="inspBadge">Passive Evaporative Core</span>
+              <h3 id="inspTitle">Hollow Terracotta Tubes</h3>
+              <p id="inspSummary">
+                Rows of wet, unglazed hollow terracotta tubes mounted inside the 132 cm × 90 cm
+                aluminum frame. Water seeps through natural clay micro-pores so warm air passing
+                through the narrowed channels loses heat via evaporation.
+              </p>
+            </div>
+
+            <div class="inspector-block">
+              <h4>Wiring &amp; Interface Connections</h4>
+              <ul class="connection-list" id="inspConnections"></ul>
+            </div>
+
+            <div class="inspector-block">
+              <h4>Engineering Specifications</h4>
+              <dl class="spec-grid" id="inspSpecs"></dl>
+            </div>
+
+            <div class="inspector-block role-box">
+              <h4>Role in TerraBreeze</h4>
+              <p id="inspRole"></p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Full Pinout Summary Table -->
+        <div class="pinout-card">
+          <div class="pinout-header">
+            <h3>Complete Hardware &amp; Pinout Reference</h3>
+            <span>Click any row to highlight that component in the schematic</span>
+          </div>
+          <div class="table-wrap">
+            <table class="pinout-table">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Subsystem</th>
+                  <th>Connections / Pin Mapping</th>
+                  <th>Primary Function</th>
+                </tr>
+              </thead>
+              <tbody id="pinoutTableBody">
+                <tr data-comp="terracotta" class="is-selected">
+                  <td><strong>Hollow Terracotta Tubes</strong></td>
+                  <td>Passive Cooling</td>
+                  <td><code>Water Feed</code> → Upper Distribution Manifold → Porous Clay Wall</td>
+                  <td>Absorbs heat from accelerated air via natural evaporative cooling</td>
+                </tr>
+                <tr data-comp="fins">
+                  <td><strong>Venturi Fins</strong></td>
+                  <td>Aerodynamic</td>
+                  <td><code>Oval Channels</code> flanking each terracotta tube inside <code>132×90 cm</code> frame</td>
+                  <td>Narrows airflow path to boost velocity and drop pressure (Venturi effect)</td>
+                </tr>
+                <tr data-comp="esp32">
+                  <td><strong>ESP32</strong></td>
+                  <td>Controller</td>
+                  <td><code>VIN</code> (5V), <code>GND</code>, <code>GPIO4</code> (DHT11), <code>GPIO26</code> (Relay IN)</td>
+                  <td>Reads classroom temp/humidity and automates cooling threshold control</td>
+                </tr>
+                <tr data-comp="dht11">
+                  <td><strong>DHT11 Sensor</strong></td>
+                  <td>Sensor</td>
+                  <td><code>VCC</code> (3.3V), <code>DATA</code> (GPIO4 + 10kΩ pull-up), <code>GND</code></td>
+                  <td>Monitors real-time classroom ambient temperature &amp; relative humidity</td>
+                </tr>
+                <tr data-comp="relay">
+                  <td><strong>Relay Module</strong></td>
+                  <td>Switching</td>
+                  <td><code>VCC</code> (5V), <code>GND</code>, <code>IN</code> (GPIO26), <code>COM/NO</code> (Load)</td>
+                  <td>Safely switches water circulation / assist load under ESP32 control</td>
+                </tr>
+                <tr data-comp="psu">
+                  <td><strong>Power Supply</strong></td>
+                  <td>Power</td>
+                  <td><code>12V/5V DC</code> → Buck/Regulator → ESP32 <code>VIN</code>, Relay <code>VCC/COM</code></td>
+                  <td>Provides stable, energy-efficient low-voltage DC power for continuous operation</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: MEET THE TEAM -->
+    <section class="section section-earth" id="team" aria-labelledby="teamTitle">
+      <div class="container">
+        <div class="section-header light">
+          <span class="section-kicker">04 • The Builders</span>
+          <h2 id="teamTitle">Meet the Team — IITS Group 7</h2>
+          <p class="section-intro">
+            Designed and engineered by USTP students dedicated to practical, sustainable thermal
+            comfort for Mindanao classrooms.
+          </p>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card">
+            <div class="team-accent band-crimson"></div>
+            <div class="team-avatar" aria-hidden="true">
+              <span>RS</span>
+            </div>
+            <h3>Rylle Santiago Elijah Zapanta</h3>
+            <p class="team-group">IITS Group 7 • TerraBreeze</p>
+          </article>
+
+          <article class="team-card">
+            <div class="team-accent band-ochre"></div>
+            <div class="team-avatar" aria-hidden="true">
+              <span>FY</span>
+            </div>
+            <h3>Farah Nichole Yuson</h3>
+            <p class="team-group">IITS Group 7 • TerraBreeze</p>
+          </article>
+
+          <article class="team-card">
+            <div class="team-accent band-teal"></div>
+            <div class="team-avatar" aria-hidden="true">
+              <span>AM</span>
+            </div>
+            <h3>Aliya Alexia Martinez</h3>
+            <p class="team-group">IITS Group 7 • TerraBreeze</p>
+          </article>
+
+          <article class="team-card">
+            <div class="team-accent band-sienna"></div>
+            <div class="team-avatar" aria-hidden="true">
+              <span>TR</span>
+            </div>
+            <h3>Theresa Rey</h3>
+            <p class="team-group">IITS Group 7 • TerraBreeze</p>
+          </article>
+
+          <article class="team-card">
+            <div class="team-accent band-teal"></div>
+            <div class="team-avatar" aria-hidden="true">
+              <span>JP</span>
+            </div>
+            <h3>Jeffrey Kyle Pagalan</h3>
+            <p class="team-group">IITS Group 7 • TerraBreeze</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="mural-ribbon" aria-hidden="true">
+      <span class="band band-crimson"></span>
+      <span class="band band-ochre"></span>
+      <span class="band band-teal"></span>
+      <span class="band band-sienna"></span>
+    </div>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/logo.png" alt="TerraBreeze Logo" class="footer-logo" />
+        <div>
+          <strong>TerraBreeze</strong>
+          <p>IITS Group 7 • University of Science and Technology of Southern Philippines (USTP)</p>
+        </div>
+      </div>
+      <a href="#top" class="back-top">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Prototype Diagram -->
+  <div class="lightbox" id="diagramLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar">
+        <strong id="lightboxTitle">TerraBreeze Prototype Concept Diagram (IITS Group 7)</strong>
+        <button type="button" class="lightbox-close" id="closeLightboxBtn" aria-label="Close diagram preview">
+          ✕ Close
+        </button>
+      </div>
+      <div class="lightbox-body">
+        <img src="./assets/prototype.png" alt="Enlarged TerraBreeze Prototype Diagram" />
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
