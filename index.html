@@ -61,7 +61,7 @@
     <!-- HERO SECTION: Organic Terracotta & Tribal Mandala Artwork -->
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-tribal-bg" aria-hidden="true">
-        <!-- Concentric tribal sunburst mandala (inspired by Reference 2) -->
+        <!-- Concentric tribal sunburst mandala positioned cleanly behind the logo -->
         <svg class="hero-mandala" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="250" cy="250" r="236" stroke="currentColor" stroke-width="2.5" stroke-dasharray="12 8" />
           <circle cx="250" cy="250" r="204" stroke="currentColor" stroke-width="3" />
@@ -69,7 +69,6 @@
           <circle cx="250" cy="250" r="126" stroke="currentColor" stroke-width="3.5" />
           <circle cx="250" cy="250" r="84" stroke="currentColor" stroke-width="2.5" />
           <circle cx="250" cy="250" r="44" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2.5" />
-          <!-- Sunburst rays -->
           <g stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.2">
             <polygon points="250,18 264,50 236,50" />
             <polygon points="250,482 264,450 236,450" />
@@ -80,34 +79,10 @@
             <polygon points="414,86 398,116 384,102" />
             <polygon points="86,414 102,384 116,398" />
           </g>
-          <!-- Woven diamond & spiral motifs -->
           <polygon points="250,136 270,156 250,176 230,156" stroke="currentColor" stroke-width="2" fill="none" />
           <polygon points="250,324 270,344 250,364 230,344" stroke="currentColor" stroke-width="2" fill="none" />
           <polygon points="136,250 156,230 176,250 156,270" stroke="currentColor" stroke-width="2" fill="none" />
           <polygon points="324,250 344,230 364,250 344,270" stroke="currentColor" stroke-width="2" fill="none" />
-          <path
-            d="M250 222 C266 222 278 234 278 250 C278 272 258 286 238 282 C214 278 202 254 208 232 C216 206 244 192 270 198"
-            stroke="currentColor"
-            stroke-width="3"
-            stroke-linecap="round"
-          />
-        </svg>
-
-        <!-- Organic tribal spiral & botanical silhouette (inspired by Reference 1) -->
-        <svg class="hero-spiral-left" viewBox="0 0 260 420" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path
-            d="M36 94 C72 64 128 74 142 116 C154 154 124 192 86 184 C54 176 42 142 58 118 C72 98 102 98 114 118 C122 132 112 150 96 150"
-            stroke="currentColor"
-            stroke-width="6"
-            stroke-linecap="round"
-          />
-          <path d="M22 250 Q78 228 134 256 T230 250" stroke="currentColor" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round" />
-          <g fill="currentColor" fill-opacity="0.38">
-            <ellipse cx="64" cy="316" rx="14" ry="7" transform="rotate(-24 64 316)" />
-            <ellipse cx="96" cy="336" rx="14" ry="7" transform="rotate(18 96 336)" />
-            <ellipse cx="132" cy="318" rx="14" ry="7" transform="rotate(-18 132 318)" />
-            <ellipse cx="164" cy="342" rx="14" ry="7" transform="rotate(24 164 342)" />
-          </g>
         </svg>
       </div>
 
@@ -142,19 +117,16 @@
               <dd>Venturi + Evaporative Clay</dd>
             </div>
             <div class="metric-card">
-              <dt>Approach</dt>
+              <dt>Ventilation</dt>
               <dd>Eco-Friendly Ventilation Option</dd>
             </div>
           </dl>
         </div>
 
-        <!-- Organic Floating Logo Medallion (uses transparent ./assets/logo.png) -->
+        <!-- Clean Floating Transparent Logo Showcase (no squished oval/box) -->
         <div class="hero-visual">
-          <div class="logo-medallion">
-            <svg class="medallion-ring" viewBox="0 0 420 420" fill="none" aria-hidden="true">
-              <circle cx="210" cy="210" r="198" stroke="currentColor" stroke-width="2" stroke-dasharray="9 7" />
-              <circle cx="210" cy="210" r="176" stroke="currentColor" stroke-width="1.5" />
-            </svg>
+          <div class="logo-stage">
+            <div class="logo-halo" aria-hidden="true"></div>
             <img
               src="./assets/logo.png"
               alt="TerraBreeze mascot and branding logo"
@@ -780,9 +752,9 @@
           <article class="team-card">
             <div class="team-accent band-crimson"></div>
             <div class="team-photo-ring">
-              <img src="./assets/team/member-1.jpg" alt="Portrait of Rylle Santiago Elijah Zapanta" class="team-photo" />
+              <img src="./assets/team/member-3.jpg" alt="Portrait of Rylle Santiago Elijah I. Zapanta" class="team-photo" />
             </div>
-            <h3>Rylle Santiago Elijah Zapanta</h3>
+            <h3>Rylle Santiago Elijah I. Zapanta</h3>
             <p class="team-group">IITS Group 7 • TerraBreeze</p>
           </article>
 
@@ -816,7 +788,7 @@
           <article class="team-card">
             <div class="team-accent band-ochre"></div>
             <div class="team-photo-ring">
-              <img src="./assets/team/member-2.jpg" alt="Portrait of Jeffrey Kyle Pagalan" class="team-photo" />
+              <div class="team-avatar-fallback" aria-hidden="true">JP</div>
             </div>
             <h3>Jeffrey Kyle Pagalan</h3>
             <p class="team-group">IITS Group 7 • TerraBreeze</p>
@@ -825,7 +797,7 @@
           <article class="team-card">
             <div class="team-accent band-teal"></div>
             <div class="team-photo-ring">
-              <img src="./assets/team/member-3.jpg" alt="Portrait of Nikki Reno Ogsimer" class="team-photo" />
+              <img src="./assets/team/member-2.jpg" alt="Portrait of Nikki Reno Ogsimer" class="team-photo" />
             </div>
             <h3>Nikki Reno Ogsimer</h3>
             <p class="team-group">IITS Group 7 • TerraBreeze</p>
