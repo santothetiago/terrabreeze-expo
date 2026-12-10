@@ -17,12 +17,6 @@
         { from: "Relay NO", pin: "Switched Load", to: "Circulation / Wetting Pump Supply" },
         { from: "Venturi Fins", pin: "Narrowed Throat", to: "Outer Wet Clay Surface" }
       ],
-      specs: [
-        { label: "Material", value: "Unglazed Terracotta Clay" },
-        { label: "Frame Size", value: "132 cm × 90 cm Aluminum" },
-        { label: "Mechanism", value: "Evaporative Heat Exchange" },
-        { label: "Eco Impact", value: "Zero-CFC & Local Clay" }
-      ],
       role:
         "Acts as the thermal sink of TerraBreeze: as warm classroom air accelerates around each wet terracotta cylinder, water evaporates from the clay pores and cools the outgoing breeze without compressor refrigeration."
     },
@@ -36,12 +30,6 @@
         { from: "Room Intake", pin: "High-Pressure Air", to: "Oval Fin Entry Channel" },
         { from: "Fin Throat", pin: "Low-Pressure / High-Speed", to: "Wet Terracotta Surface" },
         { from: "Outlet", pin: "Cooled Air", to: "Classroom Dispersion" }
-      ],
-      specs: [
-        { label: "Geometry", value: "Cylindrical & Oval Profile" },
-        { label: "Physics", value: "Venturi Effect (ΔP → ↑v)" },
-        { label: "Transition", value: "Smooth Laminar-to-Diffused" },
-        { label: "Mounting", value: "Vertical Array in Frame" }
       ],
       role:
         "Forces slow-moving, higher-pressure warm classroom air through a narrowed throat so airflow speeds up directly over the damp terracotta tubes, boosting convective and evaporative cooling efficiency."
@@ -57,12 +45,6 @@
         { from: "DHT11 Sensor", pin: "DATA → GPIO4", to: "Digital Input (3.3V Logic)" },
         { from: "ESP32", pin: "GPIO26 → IN", to: "Relay Module Trigger" }
       ],
-      specs: [
-        { label: "Logic Level", value: "3.3V DC" },
-        { label: "Sensor Pin", value: "GPIO4 (DHT11 Data)" },
-        { label: "Actuator Pin", value: "GPIO26 (Relay IN)" },
-        { label: "Connectivity", value: "Built-in Wi-Fi / BLE" }
-      ],
       role:
         "Automates TerraBreeze so water circulation or intake assist runs only when classrooms become warm, conserving power and water while optionally enabling live telemetry logging."
     },
@@ -76,12 +58,6 @@
         { from: "ESP32 / Rail", pin: "3.3V → VCC", to: "DHT11 Power Pin" },
         { from: "DHT11", pin: "DATA → GPIO4", to: "ESP32 (with 10kΩ Pull-Up)" },
         { from: "Common Bus", pin: "GND → GND", to: "Shared Ground Reference" }
-      ],
-      specs: [
-        { label: "Supply Voltage", value: "3.3V – 5V DC" },
-        { label: "Temp Range", value: "0°C – 50°C (±2°C)" },
-        { label: "Humidity Range", value: "20% – 90% RH (±5%)" },
-        { label: "Interface", value: "Single-Wire Digital" }
       ],
       role:
         "Measures real-time classroom heat and humidity levels—providing both automatic trigger data for the ESP32 and measurable metrics to evaluate cooling performance and user comfort."
@@ -97,12 +73,6 @@
         { from: "ESP32", pin: "GPIO26 → IN", to: "Optocoupler Control Signal" },
         { from: "Load Bus", pin: "COM → NO", to: "Wetting Pump / Assist Fan" }
       ],
-      specs: [
-        { label: "Coil Voltage", value: "5V DC" },
-        { label: "Control Input", value: "3.3V / 5V TTL (IN)" },
-        { label: "Contacts", value: "COM / NO / NC" },
-        { label: "Isolation", value: "Opto-Isolated Driver" }
-      ],
       role:
         "Protects the ESP32 microcontroller from inductive spikes and high load current while cleanly switching the terracotta wetting pump or airflow assist on and off."
     },
@@ -116,12 +86,6 @@
         { from: "DC Input", pin: "5V Regulated → VIN", to: "ESP32 & Relay VCC" },
         { from: "DC Load Rail", pin: "+V → Relay COM", to: "Switched Chamber Load" },
         { from: "Common Return", pin: "GND Bus", to: "ESP32, DHT11, Relay & Load" }
-      ],
-      specs: [
-        { label: "Logic Rail", value: "5V DC Regulated" },
-        { label: "Load Rail", value: "5V / 12V DC" },
-        { label: "Efficiency", value: "Low-Wattage Classroom Draw" },
-        { label: "Protection", value: "Common Ground + Fuse/Buck" }
       ],
       role:
         "Keeps operating electricity costs drastically lower than classroom air conditioning while delivering stable, safe DC voltage across all electronics."
@@ -142,19 +106,14 @@
   const inspTitle = document.getElementById("inspTitle");
   const inspSummary = document.getElementById("inspSummary");
   const inspConnections = document.getElementById("inspConnections");
-  const inspSpecs = document.getElementById("inspSpecs");
   const inspRole = document.getElementById("inspRole");
 
   const schematicSvg = document.getElementById("wiringSchematic");
   const relayToggleBtn = document.getElementById("relayToggleBtn");
   const relayToggleText = document.getElementById("relayToggleText");
 
-  const ambientTempRange = document.getElementById("ambientTempRange");
-  const ambientTempOut = document.getElementById("ambientTempOut");
-  const simChannelState = document.getElementById("simChannelState");
-  const simControllerState = document.getElementById("simControllerState");
-  const simVelocity = document.getElementById("simVelocity");
-  const simDropEstimate = document.getElementById("simDropEstimate");
+  const pinoutDrawerBtn = document.getElementById("pinoutDrawerBtn");
+  const pinoutDrawerPanel = document.getElementById("pinoutDrawerPanel");
 
   const lightbox = document.getElementById("diagramLightbox");
   const openLightboxBtn = document.getElementById("openLightboxBtn");
@@ -207,7 +166,18 @@
   });
 
   /* ------------------------------------------------------------------------
-     3. Interactive Component & Wiring Inspector
+     3. Collapsible Hardware & Pinout Reference Drawer
+     ------------------------------------------------------------------------ */
+  if (pinoutDrawerBtn && pinoutDrawerPanel) {
+    pinoutDrawerBtn.addEventListener("click", () => {
+      const isExpanded = pinoutDrawerBtn.getAttribute("aria-expanded") === "true";
+      pinoutDrawerBtn.setAttribute("aria-expanded", String(!isExpanded));
+      pinoutDrawerPanel.hidden = isExpanded;
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Interactive Component & Wiring Inspector
      ------------------------------------------------------------------------ */
   function renderInspector(compId) {
     const data = COMPONENTS[compId];
@@ -218,7 +188,6 @@
     inspSummary.textContent = data.summary;
     inspRole.textContent = data.role;
 
-    // Render Connections safely via DOM nodes
     inspConnections.replaceChildren();
     data.connections.forEach((conn) => {
       const li = document.createElement("li");
@@ -232,22 +201,6 @@
       const sep2 = document.createTextNode(` → ${conn.to}`);
       li.append(fromStrong, sep1, pinCode, sep2);
       inspConnections.appendChild(li);
-    });
-
-    // Render Specs safely via DOM nodes
-    inspSpecs.replaceChildren();
-    data.specs.forEach((spec) => {
-      const box = document.createElement("div");
-      box.className = "spec-item";
-
-      const dt = document.createElement("dt");
-      dt.textContent = spec.label;
-
-      const dd = document.createElement("dd");
-      dd.textContent = spec.value;
-
-      box.append(dt, dd);
-      inspSpecs.appendChild(box);
     });
   }
 
@@ -267,7 +220,6 @@
       row.classList.toggle("is-selected", row.dataset.comp === compId);
     });
 
-    // Highlight wires connected to the selected component, dim unrelated ones
     wireEls.forEach((el) => {
       const connectedList = (el.dataset.connects || "").split(/\s+/);
       const isMatch = connectedList.includes(compId);
@@ -344,34 +296,7 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
-     4. Interactive Venturi Concept Slider
-     ------------------------------------------------------------------------ */
-  function updateVenturiDemo() {
-    if (!ambientTempRange) return;
-    const temp = Number(ambientTempRange.value);
-    ambientTempOut.textContent = `${temp}°C`;
-
-    const isHot = temp >= 30;
-    if (isHot) {
-      simChannelState.textContent = temp >= 34 ? "Peak Mindanao Heat Mode" : "Optimal Venturi Flow";
-      simControllerState.textContent = "ESP32 → RELAY ON";
-      simVelocity.textContent = temp >= 34 ? "Max Throat Acceleration" : "High (Venturi Boost)";
-      simDropEstimate.textContent = "Evaporative Cooling Active";
-    } else {
-      simChannelState.textContent = "Passive Breeze Standby";
-      simControllerState.textContent = "ESP32 → STANDBY";
-      simVelocity.textContent = "Natural Draft";
-      simDropEstimate.textContent = "Pump Paused (Power Saved)";
-    }
-    updateRelayVisual(isHot);
-  }
-
-  if (ambientTempRange) {
-    ambientTempRange.addEventListener("input", updateVenturiDemo);
-  }
-
   // Initialize default selection & state
   selectComponent("terracotta");
-  updateVenturiDemo();
+  updateRelayVisual(true);
 })();
